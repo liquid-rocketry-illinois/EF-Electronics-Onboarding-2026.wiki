@@ -14,7 +14,7 @@ This "index" is more commonly referred to as the "address" of that location, and
 
 For every variable, your computer allocates some number of storage spots to store the information for that variable. Whenever you want to read or write from the variable, your computer is actually just going to that address in `RAM` and getting/modifying the data there.
 
-## The Pointers
+## The Pointer
 
 A pointer is quite literally just a memory address. It stores the "instructions" to access some piece of data, or in other words its location in `RAM`. If you have a variable in your program, a pointer is just another variable that stores the memory location of the first.
 
@@ -38,7 +38,7 @@ printf("%d, %d", *ptr, number);
 
 This will output `6, 6`, since we changed the value of number itself.
 
-## The `swap` function
+### The `swap` function
 
 As an example, consider this code:
 ``` C
@@ -87,7 +87,7 @@ int main() {
 
 This version does print `6, 5`. The `swap2` function takes in pointers to `a` and `b` instead, and by dereferencing the pointers inside the body of the function, it can modify `a` and `b` directly, and it successfully performs the swap.
 
-# Actual Uses
+## Real Use Cases
 
 The example of a function that swaps the values of 2 variables is not really what pointers get used for. In reality, they are used for cases where you have a function that operates on the data of an outside variable.
 
@@ -108,11 +108,11 @@ add(&l, 5);
 add(&l, 6);
 ```
 
-## Memory Mapped IO Pointers
+### Memory Mapped IO Pointers
 
 In a hardware context, pointers are also used to provide a way to interact with the hardware itself from software. Different parts of the hardware are mapped to specific memory addresses, and by using a pointer to read and write data from that memory location, you can directly affect the hardware. To learn more, see the relevant section in [Hardware Programming]()
 
-## Arrays as pointers
+### Arrays as pointers
 
 Arrays in C don't actually exist, at least in the same way they exist in other programming languages. Take a basic array:
 ```C
@@ -145,7 +145,7 @@ This example shows another important part of pointers: pointer arithmatic. Addin
 
 Additionally, whenever you want to pass an array as a parameter to a function, you are actually just passing the pointer that points to the first element in that array. From there, the function can access the elements of the array, and modify them. This means that arrays are actually passed by reference! [^5]
 
-## Strings
+### Strings
 
 Strings are another big use for pointers. In C, strings are often represented as an array of `char`:
 
@@ -186,22 +186,22 @@ ptr2 = &number3; // Not OK!
 
 Back to the string example, the reason why we have to declare the string as `const char*` is because the characters themselves are stored inside a read-only section of memory. This is done for various optimization reasons, but regardless that means we are not able to modify the string itself.
 
-## Dynamic Memory Allocation
+### Dynamic Memory Allocation
 
-Another major use for pointers is dynamic memory allocation. See the dedicated page on [Memory Management](/electronics/code-things/language/memory-management).
+Another major use for pointers is dynamic memory allocation. See the dedicated section on [Memory Management](#dynamic-memory).
 
-# The Null Pointer
+## The Null Pointer
 
 Sometimes, you want to declare a pointer variable, but you dont yet have something for it to point to. In this case, you need some extra value you can assign to it that indicates to both you and the computer that this isnt actually a valid pointer.
 
-For this, we have the null pointer. By setting any pointer to point to `0`, you indicate that it isnt actually pointing to anything. This also means that if you try and dereference a null pointer, the computer will throw and error, and your program will crash:
+For this, we have the null pointer. By setting any pointer to point to `0`, you indicate that it isnt actually pointing to anything. This also means that if you try and dereference a null pointer, the computer will throw an error, and your program will crash:
 
 ``` C
 int* ptr = NULL;
 *ptr = 5; // This will crash the program!
 ```
 
-Typically, we don't directly use the value `0` to create a null pointer, rather we use the `NULL` [macro](/electronics/code-things/cpp-advanced/preprocessor). This is because `0` is not *necessarily* the value of a null pointer on all systems, it is just the most common.
+Typically, we don't directly use the value `0` to create a null pointer, rather we use the `NULL` [macro](#preprocessor). This is because `0` is not *necessarily* the value of a null pointer on all systems, it is just the most common.
 
 In C++, there actually exists a dedicated `nullptr` keyword for creating null pointers:
 
@@ -217,12 +217,10 @@ Null pointers are very useful for if you are waiting for the pointer value from 
 
 [^1]: It's a lot more complicated than "every address is 1 byte wide" but we'll stick with this for now
 
-[^2]: There are a lot of disagreements on whether the `*` should be attached to the type or to the variable name (whether the star is left- or right-aligned). This is because, in cases when you declare multiple variables on one line, if you want all of the variables to be pointers, you need to put the star next to all of them, otherwise the subsequent variables will be declared as normal ones.
+[^2]: There are a lot of disagreements on whether the `*` should be attached to the type or to the variable name (whether the star is left- or right-aligned). This is because in cases when you declare multiple variables on one line, if you want all of the variables to be pointers you need to put the star next to all of them. Otherwise the subsequent variables will be declared as non-pointers
 
 [^3]: In C++, having these other functions that modify structs for us is not necessary, as structs and classes can have member functions. However, C does not have these features, hence why we have a struct that gets modified by some other function.
 
 [^4]: In reality, there are some small differences. The primary one is the result of using the `sizeof` operator on the two symbols. `sizeof(array)` will return the size of a pointer; nothing related to the array itself. However, `sizeof(numbers)` will return the total bytes taken by the array, and so the length of the array can be calculated with `sizeof(numbers) / sizeof(int)`. Otherwise, there are no differences between `numbers` and `array`.
 
 [^5]: In reality, arrays are still passed by value. But since the array is represented by the pointer to the first index, that *pointer* is passed by value. In practice, this does look like the array is passed by reference.
-
-[^6]:
