@@ -213,6 +213,94 @@ It is best practice to use `NULL` in C, and `nullptr` in C++ rather than assigni
 
 Null pointers are very useful for if you are waiting for the pointer value from some other part of the code, or you are trying to detect exceptional behavior. For example, some functions will return a pointer to some datatype, but sometimes they will return a null pointer, and this indicates some kind of error occured and the function output is not actually valid.
 
+# Memory Management
+
+---
+title: Memory Management
+description: Static vs Dynamic memory allocation
+published: false
+date: 2025-12-14T21:30:08.234Z
+tags: electronics, c++, c
+editor: markdown
+dateCreated: 2025-12-04T00:31:26.975Z
+---
+
+# Memory Management
+
+C and C++ lack a the automatic memory management techniques of other languages like Java or Python, where you have a background garbage collector that cleans up any memory sections that you were using but let go of. This means that you have to be careful with some types of variables and making sure to let the computer know you are finished with their memory. Otherwise you will keep holding onto its memory until the program terminates, even though you're not using it. 
+
+There are 2 types of ways variables are allocated to memory, and this comes down to the fact that sometimes the compiler knows ahead of time how much you need so it is able to allocate that for you on the runtime stack. Other times, the necessary amount of memory is not known until runtime, so you have to manage the memory yourself.
+
+## Statically Allocated Memory
+
+There are two regions in `RAM` where the memory for variables is allocated.
+
+The first section is called the stack, or the runtime stack. If you know anything about data structures, this really is a literal stack structure in your computer's memory. This stack contains all the necessary information about the running program, including some types of variables, function calls, and several other important bits of information. The stack is the easiest place to allocate a variable, since the compiler will actually do it for you. However, that stack is quite limited in size, usually to a few megabytes at most. 
+
+In most cases, you and the compiler know exactly how much memory you need for a variable at compile time. Whenever you declare an `int`, or a `float`, or most structs and classes, it is possible to directly calculate exactly how much memory these things take up. From there, the compiler can plan exactly how the stack will be laid out, and where everything will go.
+
+## Dynamic/Heap Memory
+
+The other memory section is called the heap. The heap is much larger than the stack; in fact it can grow as big as your computer has memory to spare. This is where any datatypes with unknown sizes are allocated, since to obtain memory from the heap you must ask the operating system for it and from there the OS will figure out where to fit your data in. The OS returns to you a pointer to where it has allocated your memory. The downside to this is that once you are finished with the memory, you must manually notify the OS so that it can be reclaimed and reused for other processes.
+
+Lets take an example:
+```C
+
+int main() {
+    int num_chars = 0; // Stack allocated
+    printf("Enter number of characters in name: ");
+    scanf("%d", &num_chars);
+    
+    // Allocate the number of characters in name + 1 null terminator
+    char* name = malloc(num_chars + 1); 
+    
+    printf("\nEnter name: ");
+    scanf("%s", name);
+    
+    printf("Your name is: %s", name);
+    
+    // Return memory to OS
+    free(name);
+}
+
+```
+
+This program simply asks for the users name, then prints it out to the screen. However, the user could type in any number of characters for their name, so we first ask for how long the name so that we can create an appropriately sized buffer.
+
+Fun fact: the variable `name` itself is actually stack allocated, in that a pointer type does have a known size (8 bytes on PC, 4 on MCU). However, the data its *pointing* to has an unknown size, hence why we need to allocate dynamic memory. 
+
+In the end, we also need to make sure we call `free` on the pointer, so we can indicate to the OS that we are done with it and that memory can be reclaimed. If we forget to do this step, we will end up with a memory leak where the memory is still allocated, but nothing is using it and it can't be de-alloacted.
+
+In reality, when your program exits the OS automatically de-allocated all memory associated with your program, so you dont have to worry about small cases like this. The bigger issue is when you need dynamic memory allocation in something like a loop. Say that I want the above example to run repeatedly, forever. I want to keep asking for the users name and printing it to the screen. But lets also say I forget the call to `free`. What happens as the loop goes on to infinity?
+
+On each iteration, some memory is allocated to store the users name. However, after many many iterations, we have allocated space for lots of names but we have never freed the space from the previous name. The `name` pointer keeps getting overwritten with the new memory location on each `malloc`, but we don't actually properly clean up the old location. Eventually, we will have allocated the entire computer's worth of `RAM`, and the computer will likely crash. This is what is referred to by a "memory leak".
+
+## C++ Dynamic Memory
+
+Dynamic memory in C++ works mostly the same way as in C, but instead of calling `malloc` with the exact number of bytes you need, the compiler will figure it out for you.
+
+For example, say I have this structure:
+
+```C++
+struct Structure {
+    int i1;
+    float f1;
+    char c1;
+};
+```
+
+Lets say that I want to allocate this in the heap. Instead of having to figure out the number of bytes in `Structure` and passing that as a call to `malloc`, C++ includes a few new keywords:
+
+```C++
+// Allocate
+Structure* s = new Structure();
+
+delete s;
+```
+
+The keywords `new` and `delete` replace `malloc` and `free`, and the pointers returned by each are effectively equivalent. The latter option is still available to be used in the event you are using a C library within a C++ program, but you must be careful to **never mix** allocations and deallocations (i.e. dont use `new` to allocate and `free` to de-allocate, vice versa). In practice this is very easy to avoid.
+
+When working in C++ though, you should generally avoid using `malloc` and `free`, since these will not call constructors/destructors for objects. 
 
 
 [^1]: It's a lot more complicated than "every address is 1 byte wide" but we'll stick with this for now
