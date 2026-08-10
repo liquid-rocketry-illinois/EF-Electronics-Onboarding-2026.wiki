@@ -188,7 +188,7 @@ Back to the string example, the reason why we have to declare the string as `con
 
 ### Dynamic Memory Allocation
 
-Another major use for pointers is dynamic memory allocation. See the dedicated section on [Memory Management](#dynamic-memory).
+Another major use for pointers is dynamic memory allocation. See the dedicated section on [Memory Management](#memory-management).
 
 ## The Null Pointer
 
@@ -212,18 +212,6 @@ int* ptr = nullptr;
 It is best practice to use `NULL` in C, and `nullptr` in C++ rather than assigning 0 directly.
 
 Null pointers are very useful for if you are waiting for the pointer value from some other part of the code, or you are trying to detect exceptional behavior. For example, some functions will return a pointer to some datatype, but sometimes they will return a null pointer, and this indicates some kind of error occured and the function output is not actually valid.
-
-# Memory Management
-
----
-title: Memory Management
-description: Static vs Dynamic memory allocation
-published: false
-date: 2025-12-14T21:30:08.234Z
-tags: electronics, c++, c
-editor: markdown
-dateCreated: 2025-12-04T00:31:26.975Z
----
 
 # Memory Management
 
