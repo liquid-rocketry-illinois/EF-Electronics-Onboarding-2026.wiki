@@ -8,7 +8,7 @@ Before discussing pointers, it is important to understand how your computer stor
 
 In essence, `RAM` is the scratch paper for your computer. If you are, for example, playing a video game, your computer would put things like the player location, enemy locations, what the player has in its inventory, etc. into `RAM`, that way it can access and update the information about the game. You could store all this information to the disk (permanent data storage), but even with the fastest storage technology available, the slowest ram is still several orders of magnitude faster, so putting temporary, in-use data in `RAM` instead speeds everything up tremendously.
 
-When referring to the amount of `RAM` a computer has, it is typical to give the number in a unit of `bytes` or `gigabytes (GB)` (1 billion bytes). This number refers to how many storage locations are available in `RAM`, each of size 1 byte [^1]. These storage locations are indexed, starting from 0, and ordered sequentially. So the fifth storage location is index `4`, and so on.
+When referring to the amount of `RAM` a computer has, it is typical to give the number in a unit of `bytes` or `gigabytes (GB)` (1 billion bytes). This number refers to how many storage locations are available in `RAM`, each of size 1 byte[^1]. These storage locations are indexed, starting from 0, and ordered sequentially. So the fifth storage location is index `4`, and so on.
 
 This "index" is more commonly referred to as the "address" of that location, and by knowing the address of something, you can access its data. This is precisely what happens when you use a variable in your program.
 
@@ -28,7 +28,7 @@ int* ptr = &number;
 
 The first line is declaring an `int` variable `number`. Pointers don't just exist on their own, they need something to point to in order to be useful.
 
-The next line actually declares the pointer itself. It is declared very similarly to a normal variable, except there is a `*` appended to the type [^2]. Next, the value of the pointer is set to `&number`. The `&` operator is called the "memory address" operator, in that it returns the memory address of the variable next to it.
+The next line actually declares the pointer itself. It is declared very similarly to a normal variable, except there is a `*` appended to the type[^2]. Next, the value of the pointer is set to `&number`. The `&` operator is called the "memory address" operator, in that it returns the memory address of the variable next to it.
 
 We can then dereference and read/write the value of `number` by using another `*` with `ptr`:
 ``` C
@@ -110,7 +110,7 @@ add(&l, 6);
 
 ### Memory Mapped IO Pointers
 
-In a hardware context, pointers are also used to provide a way to interact with the hardware itself from software. Different parts of the hardware are mapped to specific memory addresses, and by using a pointer to read and write data from that memory location, you can directly affect the hardware. To learn more, see the relevant section in [Hardware Programming]()
+In a hardware context, pointers are also used to provide a way to interact with the hardware itself from software. Different parts of the hardware are mapped to specific memory addresses, and by using a pointer to read and write data from that memory location, you can directly affect the hardware. We will discuss this in the in-person workshops.
 
 ### Arrays as pointers
 
@@ -120,7 +120,8 @@ int numbers[5] = {1, 2, 3, 4, 5};
 ```
 
 This array here is declared as an array of 5 integers, with the values 1-5. If you look at how this array is laid out in your computers memory, the five integers are placed consecutively in memory:
-![memory.png](/electronics/code-things/language/pointers/memory.png)
+
+![array image](https://github.com/liquid-rocketry-illinois/Electronics-Onboarding-2026/blob/a904b11ae47216aa08ceb96ce1f9249b7e008908/wiki-images/memory.png?raw=true)
 
 This array can also be represented as a pointer:
 ```C
@@ -141,9 +142,9 @@ int last3 = *(array + 4);
 int last4 = *(numbers + 4);
 ```
 
-This example shows another important part of pointers: pointer arithmatic. Adding some constant integer to a pointer is a valid operation, and it returns the following value: `ptr + i = (address) + (sizeof(type) * i`, where `address` is the memory address represented by `ptr`, `sizeof(type)` is the size of the datatype the pointer points to, and `i` is the number you are adding to the pointer.
+This example shows another important part of pointers: pointer arithmetic. Adding some constant integer to a pointer is a valid operation, and it returns the following value: `ptr + i = (address) + (sizeof(type) * i)`, where `address` is the memory address represented by `ptr`, `sizeof(type)` is the size of the datatype the pointer points to, and `i` is the number you are adding to the pointer.
 
-Additionally, whenever you want to pass an array as a parameter to a function, you are actually just passing the pointer that points to the first element in that array. From there, the function can access the elements of the array, and modify them. This means that arrays are actually passed by reference! [^5]
+Additionally, whenever you want to pass an array as a parameter to a function, you are actually just passing the pointer that points to the first element in that array. From there, the function can access the elements of the array, and modify them. This means that arrays are actually passed by reference![^5]
 
 ### Strings
 
