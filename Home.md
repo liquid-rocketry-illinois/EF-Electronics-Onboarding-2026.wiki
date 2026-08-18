@@ -54,7 +54,7 @@ you need to know. For more information, please visit [the repository page](https
 
 # Environment Setup
 
-In addition to programming knowledge, we also have made [this setup video](https://example.com) which goes through the
-steps to install and set up the software environment you will need to work in LRI. Please make sure you watch it and
-follow the install steps prior to attending the first in-person session. We will be starting the day assuming you have
-done this and have a working environment. Please talk to a lead if you need help.
+In addition to programming knowledge, we also have made [this setup video](https://www.youtube.com/watch?v=5X7Kp0TJGMo)
+which goes through the steps to install and set up the software environment you will need to work in LRI. Please make
+sure you watch it and follow the install steps prior to attending the first in-person session. We will be starting the
+day assuming you have done this and have a working environment. Please talk to a lead if you need help.
