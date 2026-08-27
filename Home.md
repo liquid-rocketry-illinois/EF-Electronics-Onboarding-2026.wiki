@@ -1,14 +1,11 @@
 # Introduction
 
-Welcome to the Electronics-Onboarding-2026 wiki! Reading this page is the correct place to start as a new LRI
+Welcome to the Engine/FIS Electronics-Onboarding-2026 wiki! Reading this page is the correct place to start as a new Engine/FIS
 Electronics member.
 
 As a reminder, there is not one central electronics team for all of LRI. Rather, each technical team has its own subteam
-for electronics:
+for electronics. For information on pumps and airframe, see their respective channels in slack.
 
-- Airframe: Responsible for designing and building the outer shell of the rocket and developing flight control systems
-  to ensure a successful flight. This year, Airframe electronics is lead by Andrew Kern, and will be working on:
-    - awesome things
 - Engine: Responsible for developing and testing the engine itself which will provide thrust to the rocket. This year,
   Engine Electronics is lead by Jacob Baumel, and will be working on:
     - cleaning up the wiring in the electronics box
@@ -17,20 +14,16 @@ for electronics:
 - FIS: Responsible for designing a fluids system that can actually be flown in a rocket. This year, FIS Electronics is
   lead by Joseph Wang, and will be working on:
     - awesome things
-- Pumps: Responsible for designing and building the liquid pumps for future rocket iterations that will provide more
-  efficient fuel pressurization. This year, Pumps Electronics is lead by Benjamin Thayer, and is working on:
-    - awesome things
-
-Feel free to join any and all of the electronics subteams listed above! To get the latest information about each
-subteam, join their respective channels in slack. If you have questions about organizational structure, team goals, or
-onboarding content feel free to reach out to one of the leads!
-
-stuff about structure of onboarding meetings here
 
 # Onboarding Materials
 
-We will be having LRI-wide, in-person onboarding sessions which go over the content you need to know to effectively
-participate in electronics work, in addition to any tech-team specific material each electronics lead has prepared.
+We will be having in-person onboarding sessions which go over the content you need to know to effectively
+participate in electronics work. These meetings will be on the following days:
+ - 9/7: Software I 5-7pm Room TBD
+ - 9/9: Hardware I 5-7pm Room TBD
+ - 9/14: Software II 5-7pm Room TBD
+ - 9/16: Hardware II 5-7pm Room TBD
+
 However, due to the quantity of content, we unfortunately can't cover things like introductory programming at the
 in-person sessions. Thus, we have this wiki you are reading to provide some information you can look at asynchronously
 in the first few weeks of the semester, before the electronics onboarding starts proper.
