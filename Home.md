@@ -13,16 +13,17 @@ for electronics. For information on pumps and airframe, see their respective cha
     - increasing live data availability
 - FIS: Responsible for designing a fluids system that can actually be flown in a rocket. This year, FIS Electronics is
   lead by Joseph Wang, and will be working on:
-    - awesome things
+    - developing new sensors and driver code needed by the structures/fluids teams,
+    - designing new hardware to facilitate integration with airframe.
 
 # Onboarding Materials
 
 We will be having in-person onboarding sessions which go over the content you need to know to effectively
 participate in electronics work. These meetings will be on the following days:
  - 9/7: Software I 5-7pm Room TBD
- - 9/9: Hardware I 5-7pm Room TBD
+ - 9/12: Hardware I 4-6pm Room Everitt 2310
  - 9/14: Software II 5-7pm Room TBD
- - 9/16: Hardware II 5-7pm Room TBD
+ - 9/15: Hardware II 5-7pm Room Everitt 2310
 
 However, due to the quantity of content, we unfortunately can't cover things like introductory programming at the
 in-person sessions. Thus, we have this wiki you are reading to provide some information you can look at asynchronously
