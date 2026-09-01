@@ -44,7 +44,7 @@ Depending on your technical background, we have a few different routes for you:
 # Introductory Project
 
 As part of onboarding, we have put together a curated introductory project in C++ that is a good review over the content
-you need to know. For more information, please visit [the repository page](https://example.com).
+you need to know. For more information, please visit [the repository page](https://github.com/liquid-rocketry-illinois/EF-Intro-2026).
 
 # Environment Setup
 
